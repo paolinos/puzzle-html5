@@ -61,7 +61,7 @@ export default class PiecePuzzleTool{
                 }
 
                 if(y > 0){
-                    const tmp = name - vertical;
+                    const tmp = name - horizontal;
                     tags.push(tmp);
                     tagCollision[PUZZLE_TABS.UP] = {
                         value: tmp,
@@ -69,7 +69,7 @@ export default class PiecePuzzleTool{
                     }
                 }
                 if(y+1 < vertical){
-                    const tmp = name + vertical;
+                    const tmp = name + horizontal;
                     tags.push(tmp);
                     tagCollision[PUZZLE_TABS.DOWN] = {
                         value: tmp,
@@ -137,7 +137,7 @@ export default class PiecePuzzleTool{
                 }
 
                 if(y > 0){
-                    const tmp = name - vertical;
+                    const tmp = name - horizontal;
                     tags.push(tmp);
                     tagCollision[PUZZLE_TABS.UP] = {
                         value: tmp,
@@ -145,7 +145,7 @@ export default class PiecePuzzleTool{
                     }
                 }
                 if(y+1 < vertical){
-                    const tmp = name + vertical;
+                    const tmp = name + horizontal;
                     tags.push(tmp);
                     tagCollision[PUZZLE_TABS.DOWN] = {
                         value: tmp,

@@ -203,12 +203,12 @@ export default class PuzzleGame {
                 }
 
                 if(foundContainer){
-                    foundContainer.startDragAndDrop(touchEvent.getX(), touchEvent.getY());
-                    this.containerToMove = foundContainer;
                     // Also clear dragAndDrop if we're switching containers
-                    if (this.containerToMove !== foundContainer && this.containerToMove) {
+                    if (this.containerToMove && this.containerToMove !== foundContainer) {
                         this.containerToMove.clearDragAndDrop();
                     }
+                    foundContainer.startDragAndDrop(touchEvent.getX(), touchEvent.getY());
+                    this.containerToMove = foundContainer;
                 }
             }
             else if (touchEvent.isMove()){

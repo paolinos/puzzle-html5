@@ -86,8 +86,8 @@ export class Container extends BoxDragDrop {
                 // Only allow collision if pieces have matching tags
                 if (boxesOverlap) {
                     const result = piece.tagInfo.check(otherPiece.tagInfo);
-                    if(result){
-                        const tagData = otherPiece.tagInfo.getTagCollision(result.toString());
+                    if(result !== null){
+                        const tagMatch = otherPiece.tagInfo.getTagCollisionByValue(result);
                         return {
                             collision: true,
                             data: {
@@ -96,8 +96,8 @@ export class Container extends BoxDragDrop {
                                 },
                                 other: {
                                     piece: otherPiece,
-                                    tag: tagData,
-                                    side: tagData
+                                    tag: tagMatch?.data,
+                                    side: tagMatch?.side
                                 }
                             }
                         }
